@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio - Kathlyn</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* MENU */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(15,23,42,0.9);
+    padding: 15px;
+    text-align: center;
+    z-index: 1000;
+}
+
+nav a {
+    color: #e2e8f0;
+    margin: 0 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* HEADER */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 3em;
+}
+
+header span {
+    color: #38bdf8;
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 1.2em;
+}
+
+/* SEÇÕES */
+section {
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* CARDS */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* BOTÃO */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #38bdf8;
+    color: black;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* ANIMAÇÃO */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#contato">Contato</a>
+</nav>
+
+<!-- HEADER -->
+<header>
+    <h1>Olá, eu sou <span>Kathlyn</span></h1>
+    <p>Portfólio </p>
+    <a href="#sobre" class="btn">Ver mais</a>
+</header>
+
+<!-- SOBRE -->
+<section id="sobre" class="hidden">
+    <div class="card">
+        <h2> Sobre mim</h2>
+        <p>Faço curso de Francês e Japonês.</p>
+    </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades" class="hidden">
+    <div class="card">
+        <h2> Habilidades</h2>
+        <p>Comunicação, organização, trabalho em equipe e facilidade de aprendizado.</p>
+    </div>
+</section>
+
+<!-- INTERESSE -->
+<section class="hidden">
+    <div class="card">
+        <h2> Área de Interesse</h2>
+        <p>Crescer na área de TI.</p>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="hidden">
+    <div class="card">
+        <h2> Contato</h2>
+        <p>Email:kathlynbalves@gmail.com</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 - Kathlyn</p>
+</footer>
+
+<script>
+const elements = document.querySelectorAll('.hidden');
+
+window.addEventListener('scroll', () => {
+    elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        const screen = window.innerHeight;
+
+        if(position < screen - 100){
+            el.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
